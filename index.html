@@ -1,26 +1,75 @@
-<script type="module">
-  // Import the functions you need from the SDKs you need
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
-  import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-analytics.js";
-  // TODO: Add SDKs for Firebase products that you want to use
-  // https://firebase.google.com/docs/web/setup#available-libraries
 
-  // Your web app's Firebase configuration
-  // For Firebase JS SDK v7.20.0 and later, measurementId is optional
-  const firebaseConfig = {
-    apiKey: "AIzaSyDBZlNOoB7o3HRwi6nywhnWLzxsI9DSkRQ",
-    authDomain: "animeop-65a09.firebaseapp.com",
-    projectId: "animeop-65a09",
-    storageBucket: "animeop-65a09.firebasestorage.app",
-    messagingSenderId: "688752841233",
-    appId: "1:688752841233:web:bb1889e64a425fa33b17b0",
-    measurementId: "G-9797V2V00D"
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ANIMEOP</title>
+
+<style>
+body {
+  background: #080808;
+  color: white;
+  font-family: Arial;
+  text-align: center;
+}
+h1 { color: orange; }
+input, button {
+  padding: 12px;
+  margin: 5px;
+  border-radius: 8px;
+}
+iframe {
+  width: 100%;
+  max-width: 700px;
+  aspect-ratio: 16/9;
+  border: 0;
+}
+</style>
+</head>
+
+<body>
+
+<h1>ANIMEOP</h1>
+<h3>Anime Episode Player</h3>
+
+<iframe id="player"
+src="https://www.youtube.com/embed/VIDEO_ID"
+allowfullscreen>
+</iframe>
+
+<h3>Admin - Add Episode</h3>
+
+<input id="anime" placeholder="Anime Name">
+<input id="episode" placeholder="Episode Name">
+<input id="video" placeholder="YouTube Video ID">
+
+<button onclick="addEpisode()">Add Episode</button>
+
+<div id="episodes"></div>
+
+<script>
+function addEpisode() {
+  let anime = document.getElementById("anime").value;
+  let episode = document.getElementById("episode").value;
+  let video = document.getElementById("video").value.trim();
+
+  if (!anime || !episode || !video) {
+    alert("Fill all details");
+    return;
+  }
+
+  let button = document.createElement("button");
+  button.textContent = anime + " - " + episode;
+
+  button.onclick = function() {
+    document.getElementById("player").src =
+      "https://www.youtube.com/embed/" + encodeURIComponent(video);
   };
 
-  // Initialize Firebase
-  const app = initializeApp(firebaseConfig);
-  const analytics = getAnalytics(app);
+  document.getElementById("episodes").appendChild(button);
+}
 </script>
-const db = getFirestore(app);
-import { getFirestore }
-from "https://www.gstatic.com/firebasejs/.../firebase-firestore.js";
+
+</body>
+</html>
